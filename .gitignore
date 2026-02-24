@@ -1,0 +1,5 @@
+.env
+.apnaGit/
+commits/
+staging/
+node_modules/
