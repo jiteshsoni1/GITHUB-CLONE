@@ -14,7 +14,7 @@ const Dashboard = () => {
     const fetchRepositories = async () => {
       try {
         const response = await fetch(
-          `http://localhost:3002/repo/user/${userId}`
+          `http://localhost:3002/repo/user/${userId}`,
         );
         const data = await response.json();
         setRepositories(data.repositories);
@@ -43,7 +43,7 @@ const Dashboard = () => {
       setSearchResults(repositories);
     } else {
       const filteredRepo = repositories.filter((repo) =>
-        repo.name.toLowerCase().includes(searchQuery.toLowerCase())
+        repo.name.toLowerCase().includes(searchQuery.toLowerCase()),
       );
       setSearchResults(filteredRepo);
     }
@@ -52,7 +52,54 @@ const Dashboard = () => {
   return (
     <>
       <Navbar />
-      <section id="dashboard">
+      <div className="container">
+        <div class="boxone">
+          <input type="text" placeholder=" Test user ^ " id="boxinpone" />
+          <h2>Recent</h2>
+          <input type="text" placeholder="  Search Github" id="boxinptwo" />
+          <li>React</li>
+          <li>Vue.js</li>
+          <li>Angular</li>
+          <li>React</li>
+          <li>Django</li>
+          <li>Flask</li>
+          <li>Express</li>
+        </div>
+        <div class="boxtwo">
+          <div className="box">
+            <h3>React</h3>
+            <p>a declare,efficient and flexible javascript</p>
+            <h6>VIEW REPOSITORY</h6>
+          </div>
+          <div className="box">
+            <h3>Vue</h3>
+            <p>The Progressive Javascript Framwork</p>
+            <h3>VIEW REPOSITORY</h3>
+          </div>
+          <div className="box">
+            <h3>Django</h3>
+            <p>One Frame Mbile and Desktop</p>
+            <h6>VIEW REPOSITORY</h6>
+          </div>
+          <div className="box">
+            <h3>Angular</h3>
+            <p>A high level Python web framework that encourage rapid development</p>
+            <h6>VIEW REPOSITORY</h6>
+          </div>
+        </div>
+        <div class="boxthree">
+          <div className="box">
+            <h3>Github Trending</h3>
+            <h6>VIEW REPOSITORY</h6>
+          </div>
+          <div className="box">
+             <h3>Github Trending</h3>
+            <h6>VIEW REPOSITORY</h6>
+          </div>
+        </div>
+      </div>
+
+      {/* <section id="dashboard">
         <aside>
           <h3>Suggested Repositories</h3>
           {suggestedRepositories?.map((repo) => {
@@ -97,7 +144,7 @@ const Dashboard = () => {
             </li>
           </ul>
         </aside>
-      </section>
+      </section> */}
     </>
   );
 };
